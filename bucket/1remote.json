@@ -5,10 +5,9 @@
     "license": "GPL-3.0-only",
     "notes": [
         "Self-contained .NET 10 build: no .NET Desktop Runtime required. The ~20 MB 'recommended' build needs .NET 10 installed exactly (a newer runtime is not enough).",
-        "On first start 1Remote asks where to keep its data (both choices survive 'scoop update'):",
-        "  - Portable: 1Remote.json / 1Remote.db in the app folder, persisted by Scoop to 'scoop\\persist\\1remote'.",
-        "  - AppData:  %AppData%\\1Remote.",
-        "To switch later, swap the marker file in the app folder: FORCE_INTO_PORTABLE_MODE <-> FORCE_INTO_APPDATA_MODE.",
+        "Database and settings are user data and live in '%AppData%\\1Remote' (1Remote.db / 1Remote.json). 'scoop update' and 'scoop uninstall' never touch them.",
+        "This manifest pins AppData mode with the FORCE_INTO_APPDATA_MODE marker, so the database can never end up inside the versioned app folder and be replaced by an update.",
+        "To run portable anyway, swap that marker for FORCE_INTO_PORTABLE_MODE - but then the data sits in the app folder and is lost when Scoop switches versions.",
         "Nightly builds are published under the 'Nightly' prerelease tag."
     ],
     "architecture": {
@@ -18,8 +17,8 @@
         }
     },
     "pre_install": [
-        "'1Remote.json', '1Remote.db' | ForEach-Object {",
-        "    if (!(Test-Path \"$dir\\$_\")) { New-Item -Path \"$dir\\$_\" -ItemType File | Out-Null }",
+        "if (!(Test-Path \"$dir\\FORCE_INTO_APPDATA_MODE\")) {",
+        "    New-Item -Path \"$dir\\FORCE_INTO_APPDATA_MODE\" -ItemType File | Out-Null",
         "}"
     ],
     "shortcuts": [
@@ -27,10 +26,6 @@
             "1Remote.exe",
             "1Remote"
         ]
-    ],
-    "persist": [
-        "1Remote.json",
-        "1Remote.db"
     ],
     "checkver": "github",
     "autoupdate": {

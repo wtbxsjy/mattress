@@ -1,14 +1,14 @@
 {
   "generator": "scripts/update-inventory.ps1",
-  "generated_at": "2026-11-30T11:51:33+08:00",
+  "generated_at": "2026-11-30T12:11:44+08:00",
   "machine": "renzhe",
   "scoop_root": "C:\\Users\\renzhe\\scoop",
   "counts": {
-    "apps": 57,
-    "tracked": 5,
+    "apps": 58,
+    "tracked": 6,
     "tracked_manifests": 10,
     "drift": 5,
-    "third_party": 5
+    "third_party": 6
   },
   "official_buckets": [
     "main",
@@ -74,8 +74,8 @@
     {
       "name": "mattress",
       "source": "https://github.com/wtbxsjy/mattress",
-      "manifests": 9,
-      "updated": "2026-11-30T11:45:23+08:00"
+      "manifests": 10,
+      "updated": "2026-11-30T11:51:34+08:00"
     },
     {
       "name": "nirsoft-alternative",
@@ -101,8 +101,8 @@
       "name": "1remote",
       "manifest_version": "1.3.1",
       "also_in": null,
-      "installed": false,
-      "installed_version": null,
+      "installed": true,
+      "installed_version": "1.3.1",
       "needs_update": false
     },
     {
@@ -766,6 +766,18 @@
       "official_version": "1.25.0",
       "outdated": false,
       "updated": "2026-10-21T18:41:06.9361144+08:00"
+    },
+    {
+      "name": "1remote",
+      "version": "1.3.1",
+      "source": "mattress",
+      "source_kind": "third-party",
+      "tracked_here": true,
+      "tracked_version": "1.3.1",
+      "official_bucket": null,
+      "official_version": null,
+      "outdated": false,
+      "updated": "2026-11-30T12:03:55.7368714+08:00"
     },
     {
       "name": "Hack-NF",
