@@ -1,6 +1,6 @@
 {
   "generator": "scripts/update-inventory.ps1",
-  "generated_at": "2026-11-30T11:40:58+08:00",
+  "generated_at": "2026-11-30T11:45:10+08:00",
   "machine": "renzhe",
   "scoop_root": "C:\\Users\\renzhe\\scoop",
   "counts": {
@@ -74,8 +74,8 @@
     {
       "name": "mattress",
       "source": "https://github.com/wtbxsjy/mattress",
-      "manifests": 7,
-      "updated": "2026-11-18T07:33:52+08:00"
+      "manifests": 9,
+      "updated": "2026-11-30T11:43:08+08:00"
     },
     {
       "name": "nirsoft-alternative",
@@ -100,6 +100,7 @@
     {
       "name": "air",
       "manifest_version": "0.13.0",
+      "also_in": "main",
       "installed": false,
       "installed_version": null,
       "needs_update": false
@@ -107,6 +108,7 @@
     {
       "name": "jarl",
       "manifest_version": "0.7.1",
+      "also_in": null,
       "installed": true,
       "installed_version": "0.7.1",
       "needs_update": false
@@ -114,6 +116,7 @@
     {
       "name": "MacType",
       "manifest_version": "2025.6.9",
+      "also_in": null,
       "installed": false,
       "installed_version": null,
       "needs_update": false
@@ -121,6 +124,7 @@
     {
       "name": "positron-prerelease",
       "manifest_version": "2025.07.0-204",
+      "also_in": null,
       "installed": false,
       "installed_version": null,
       "needs_update": false
@@ -128,6 +132,7 @@
     {
       "name": "quarto-prerelease",
       "manifest_version": "1.12.3",
+      "also_in": null,
       "installed": true,
       "installed_version": "1.12.3",
       "needs_update": false
@@ -135,6 +140,7 @@
     {
       "name": "r-release",
       "manifest_version": "4.6.2",
+      "also_in": null,
       "installed": false,
       "installed_version": null,
       "needs_update": false
@@ -142,6 +148,7 @@
     {
       "name": "rig",
       "manifest_version": "0.11.1",
+      "also_in": null,
       "installed": true,
       "installed_version": "0.11.1",
       "needs_update": false
@@ -149,6 +156,7 @@
     {
       "name": "rstudio-preview",
       "manifest_version": "2026.11.1+204",
+      "also_in": "versions",
       "installed": true,
       "installed_version": "2026.11.0+203",
       "needs_update": true
@@ -156,6 +164,7 @@
     {
       "name": "rtools",
       "manifest_version": "4.4.6459.6401",
+      "also_in": "main",
       "installed": true,
       "installed_version": "4.5.6768.6492",
       "needs_update": true

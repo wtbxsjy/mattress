@@ -88,9 +88,17 @@ $tracked = @($apps | Where-Object { $_.tracked_here })
 $trackedManifests = @(foreach ($file in Get-ChildItem (Join-Path $repoRoot 'bucket') -Filter '*.json') {
     $manifest = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json
     $installed = $apps | Where-Object { $_.name -ceq $file.BaseName } | Select-Object -First 1
+    $alsoIn = $null
+    foreach ($bucket in $OfficialBucket) {
+        if (Get-ManifestVersion (Join-Path (Join-Path (Join-Path $ScoopRoot 'buckets') $bucket) "bucket\$($file.BaseName).json")) {
+            $alsoIn = $bucket
+            break
+        }
+    }
     [pscustomobject][ordered]@{
         name              = $file.BaseName
         manifest_version  = $manifest.version
+        also_in           = $alsoIn
         installed         = [bool] $installed
         installed_version = if ($installed) { $installed.version } else { $null }
         needs_update      = [bool] ($installed -and $installed.version -ne $manifest.version)
@@ -134,6 +142,11 @@ $md = [System.Text.StringBuilder]::new()
 [void]$md.AppendLine('## Apps')
 [void]$md.AppendLine('')
 [void]$md.AppendLine('`Tracked here` means `bucket/<name>.json` exists in this repository. The bucket only mirrors apps that no official/community bucket ships (see [tracked manifests](#tracked-by-this-bucket)); everything else is installed from its own bucket and just recorded in this list.')
+$duplicates = @($trackedManifests | Where-Object { $_.also_in })
+if ($duplicates.Count -gt 0) {
+    [void]$md.AppendLine('')
+    [void]$md.AppendLine("Legacy duplicate manifests still shadowed by their original bucket: $(($duplicates | ForEach-Object { "``$($_.name)`` ($($_.also_in))" }) -join ', ').")
+}
 [void]$md.AppendLine('')
 [void]$md.AppendLine('| App | Installed | Source | Tracked here | Offered by bucket |')
 [void]$md.AppendLine('| --- | --- | --- | --- | --- |')
@@ -147,13 +160,14 @@ foreach ($app in $apps) {
 [void]$md.AppendLine('')
 [void]$md.AppendLine('## Tracked by this bucket')
 [void]$md.AppendLine('')
-[void]$md.AppendLine('| Manifest | Bucket version | Installed | Local version | Action |')
-[void]$md.AppendLine('| --- | --- | --- | --- | --- |')
+[void]$md.AppendLine('| Manifest | Bucket version | Also in bucket | Installed | Local version | Action |')
+[void]$md.AppendLine('| --- | --- | --- | --- | --- | --- |')
 foreach ($t in $trackedManifests) {
     $installedCell = if ($t.installed) { 'yes' } else { 'no' }
     $localCell = if ($t.installed_version) { $t.installed_version } else { '—' }
+    $alsoCell = if ($t.also_in) { $t.also_in } else { '—' }
     $actionCell = if (-not $t.installed) { 'not installed' } elseif (-not $t.needs_update) { 'up to date' } else { 'version differs' }
-    [void]$md.AppendLine("| $($t.name) | $($t.manifest_version) | $installedCell | $localCell | $actionCell |")
+    [void]$md.AppendLine("| $($t.name) | $($t.manifest_version) | $alsoCell | $installedCell | $localCell | $actionCell |")
 }
 
 [void]$md.AppendLine('')
